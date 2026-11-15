@@ -1,16 +1,16 @@
 {
   "resources/js/index.css": {
-    "file": "assets/index-BU9s8zR0.css",
+    "file": "assets/index-BXPw9MWd.css",
     "src": "resources/js/index.css",
     "isEntry": true
   },
   "resources/js/main.jsx": {
-    "file": "assets/main-DBuEVr8K.js",
+    "file": "assets/main-BQb4_fb0.js",
     "name": "main",
     "src": "resources/js/main.jsx",
     "isEntry": true,
     "css": [
-      "assets/index-BU9s8zR0.css"
+      "assets/index-BXPw9MWd.css"
     ]
   }
 }

@@ -45,6 +45,7 @@ import UserSettings from "./pages/User/UserSettings";
 import Watchlist from "./pages/User/Watchlist";
 import PublicNavbar from "./components/layout/PublicNavbar";
 import Footer from "./components/layout/Footer";
+import ScrollToTop from "./components/ScrollToTop";
 import Configurator from "./pages/User/Configurator";
 import Marketplace from "./pages/User/Marketplace";
 import KYCAML from "./pages/Admin/KYCAML";
@@ -220,6 +221,7 @@ function App() {
   const isAppPrefix = currentPath.startsWith('/app');
   return (
     <Router basename={isAppPrefix ? "/app" : "/"}>
+      <ScrollToTop />
       <AuthProvider><AppRoutes /></AuthProvider>
     </Router>
   );

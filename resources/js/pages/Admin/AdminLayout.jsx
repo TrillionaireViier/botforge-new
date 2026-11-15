@@ -1,12 +1,21 @@
 import { Outlet, Link, useLocation, useNavigate } from "react-router-dom";
 import { LayoutDashboard, Users, Key, LogOut, Menu, Bot, Activity, DollarSign, LifeBuoy, Shield, Search, Tag, Database, Clock, BookOpen, Mail, Save, Eye, Globe, Palette, Filter, PieChart, LayoutTemplate, AlertTriangle, Calendar, BarChart, ExternalLink } from "lucide-react";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useAuth } from "../../context/AuthContext";
 
 export default function AdminLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const location = useLocation();
   const { logout } = useAuth();
+  const mainRef = useRef(null);
+
+  useEffect(() => {
+    if (mainRef.current) {
+      mainRef.current.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      mainRef.current.scrollTop = 0;
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [location.pathname]);
 
   const navItems = [
     { path: "/admin", name: "ОБЗОР", icon: LayoutDashboard },
@@ -117,7 +126,7 @@ export default function AdminLayout() {
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 overflow-auto bg-gray-50 relative">
+      <div ref={mainRef} className="flex-1 overflow-auto bg-gray-50 relative">
         <div className="p-6 md:p-10 max-w-7xl mx-auto">
           <Outlet />
         </div>

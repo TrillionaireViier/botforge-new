@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Outlet, Link, useLocation } from "react-router-dom";
 import { 
   UserCircle, LogOut, LayoutDashboard, Briefcase, Settings, FileText, ArrowRight, Users, Headset, History,
@@ -12,6 +12,18 @@ export default function UserLayout() {
   const { user, logout } = useAuth();
   const location = useLocation();
   const [isDarkMode, setIsDarkMode] = useState(false);
+  const mainRef = useRef(null);
+
+  // Automatically scroll main content and window to top on section/route change
+  useEffect(() => {
+    if (mainRef.current) {
+      mainRef.current.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      mainRef.current.scrollTop = 0;
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [location.pathname]);
 
   const navItems = [
     { name: "Дашборд", path: "/user", icon: LayoutDashboard },
@@ -66,6 +78,13 @@ export default function UserLayout() {
             <Link
               key={item.name}
               to={item.path}
+              onClick={() => {
+                if (mainRef.current) {
+                  mainRef.current.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+                  mainRef.current.scrollTop = 0;
+                }
+                window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+              }}
               style={{ animation: `slideInLeft 0.5s ease-out ${(index + 1) * 0.1}s both` }}
               className={`flex items-center justify-between p-3 border-2 transition-all duration-300 group overflow-hidden relative ${
                 location.pathname === item.path 
@@ -105,7 +124,7 @@ export default function UserLayout() {
       </aside>
 
       {/* Main Content Area */}
-      <main className={`flex-1 overflow-y-auto ${isDarkMode ? 'bg-gray-900' : 'bg-gray-50'}`}>
+      <main ref={mainRef} className={`flex-1 overflow-y-auto ${isDarkMode ? 'bg-gray-900' : 'bg-gray-50'}`}>
         {/* Mobile Header */}
         <header className={`md:hidden p-4 flex items-center justify-between border-b-2 ${isDarkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-black'}`}>
           <div className="flex items-center space-x-2">
