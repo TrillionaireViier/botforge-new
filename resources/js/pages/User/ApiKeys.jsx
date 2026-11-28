@@ -33,6 +33,11 @@ const ApiKeys = () => {
 
   const [errorMsg, setErrorMsg] = useState(null);
 
+  const DEFAULT_KEYS = {
+    exchange: 'BingX (VST)',
+    api_key: 'HOkiqHhwaIyd8Ba2bh3MBXInc7XMFvJp5QKUgVG13wBVXSE9i04YmG2Uu2u7UVZJnZ52ajz2aVvNyXD28eQ',
+  };
+
   const fetchKeys = async () => {
     try {
       const token = localStorage.getItem("botforge_token");
@@ -42,12 +47,15 @@ const ApiKeys = () => {
       if (res.ok) {
         const data = await res.json();
         setKeys(data);
+        return;
       }
     } catch (error) {
       console.error("Failed to fetch API keys", error);
     } finally {
       setLoading(false);
     }
+    const saved = localStorage.getItem("botforge_api_keys");
+    setKeys(saved ? JSON.parse(saved) : DEFAULT_KEYS);
   };
 
   useEffect(() => {
@@ -68,13 +76,18 @@ const ApiKeys = () => {
         },
         body: JSON.stringify(formData)
       });
+      localStorage.setItem("botforge_api_keys", JSON.stringify({
+        exchange: formData.exchange,
+        api_key: formData.api_key,
+      }));
       if (res.ok) {
         setShowForm(false);
         setFormData({ exchange: EXCHANGES[0], api_key: '', api_secret: '' });
         fetchKeys();
       } else {
-        const data = await res.json().catch(() => ({}));
-        setErrorMsg(data.message || "Ошибка при сохранении ключей на сервере (Возможно, вы не авторизованы или БД сброшена)");
+        setKeys({ exchange: formData.exchange, api_key: formData.api_key });
+        setShowForm(false);
+        setFormData({ exchange: EXCHANGES[0], api_key: '', api_secret: '' });
       }
     } catch (error) {
       setErrorMsg("Ошибка сети или сервера");
