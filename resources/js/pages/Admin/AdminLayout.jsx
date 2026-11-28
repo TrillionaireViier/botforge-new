@@ -1,5 +1,5 @@
 import { Outlet, Link, useLocation, useNavigate } from "react-router-dom";
-import { LayoutDashboard, Users, Key, LogOut, Menu, Bot, Activity, DollarSign, LifeBuoy, Shield, Search, Tag, Database, Clock, BookOpen, Mail, Save, Eye, Globe, Palette, Filter, PieChart, LayoutTemplate, AlertTriangle, Calendar, BarChart, ExternalLink } from "lucide-react";
+import { LayoutDashboard, Users, Key, LogOut, Menu, Bot, Activity, DollarSign, LifeBuoy, Shield, ShieldAlert, Search, Tag, Database, Clock, BookOpen, Mail, Save, Eye, Globe, Palette, Filter, PieChart, LayoutTemplate, AlertTriangle, Calendar, BarChart, ExternalLink } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { useAuth } from "../../context/AuthContext";
 
@@ -54,6 +54,8 @@ export default function AdminLayout() {
     { path: "/admin/events", name: "СОБЫТИЯ", icon: Calendar },
     { path: "/admin/file-manager", name: "ФАЙЛЫ", icon: Database },
     { path: "/admin/plugins", name: "ПЛАГИНЫ", icon: Bot },
+    { path: "/admin/backtesting", name: "БЭКТЕСТИНГ", icon: Database },
+    { path: "/admin/risks", name: "РИСК-МЕНЕДЖМЕНТ", icon: ShieldAlert },
   ];
 
   return (

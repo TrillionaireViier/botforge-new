@@ -189,6 +189,8 @@ function AppRoutes() {
         <Route path="events" element={<Events />} />
         <Route path="file-manager" element={<FileManager />} />
         <Route path="plugins" element={<Plugins />} />
+        <Route path="backtesting" element={<Backtesting />} />
+        <Route path="risks" element={<RiskManagement />} />
       </Route>
 
       <Route path="/user" element={<ProtectedRoute allowedRole="user"><UserLayout /></ProtectedRoute>}>
@@ -197,10 +199,8 @@ function AppRoutes() {
         <Route path="pricing" element={<Pricing />} />
         <Route path="signals" element={<Signals />} />
         <Route path="copy-trading" element={<CopyTrading />} />
-        <Route path="backtesting" element={<Backtesting />} />
         <Route path="portfolio" element={<Portfolio />} />
         <Route path="apikeys" element={<ApiKeys />} />
-        <Route path="risks" element={<RiskManagement />} />
         <Route path="history" element={<History />} />
         <Route path="analytics" element={<Analytics />} />
         <Route path="news" element={<News />} />
