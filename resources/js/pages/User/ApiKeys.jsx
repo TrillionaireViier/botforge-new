@@ -1,11 +1,34 @@
 import React, { useState, useEffect } from 'react';
 import { Key, Plus, Trash2, Eye, EyeOff, Shield, Loader2 } from 'lucide-react';
 
+const EXCHANGES = [
+  'BingX (VST)',
+  'Binance (Testnet)',
+  'Binance',
+  'Bybit',
+  'OKX',
+  'Bitget',
+  'KuCoin',
+  'Gate.io',
+  'HTX (Huobi)',
+  'MEXC',
+  'Kraken',
+  'Coinbase',
+  'Bitfinex',
+  'Bitstamp',
+  'Crypto.com',
+  'Deribit',
+  'Phemex',
+  'WhiteBIT',
+  'BitMEX',
+  'LBank',
+];
+
 const ApiKeys = () => {
   const [keys, setKeys] = useState(null);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
-  const [formData, setFormData] = useState({ api_key: '', api_secret: '' });
+  const [formData, setFormData] = useState({ exchange: EXCHANGES[0], api_key: '', api_secret: '' });
   const [saving, setSaving] = useState(false);
 
   const [errorMsg, setErrorMsg] = useState(null);
@@ -47,7 +70,7 @@ const ApiKeys = () => {
       });
       if (res.ok) {
         setShowForm(false);
-        setFormData({ api_key: '', api_secret: '' });
+        setFormData({ exchange: EXCHANGES[0], api_key: '', api_secret: '' });
         fetchKeys();
       } else {
         const data = await res.json().catch(() => ({}));
@@ -80,7 +103,7 @@ const ApiKeys = () => {
 
       {showForm && (
         <form onSubmit={handleSave} className="bg-white p-6 rounded-xl shadow-[4px_4px_0_0_rgba(0,0,0,1)] border-2 border-black space-y-4">
-          <h2 className="text-xl font-bold">Подключение Binance (Testnet)</h2>
+          <h2 className="text-xl font-bold">Подключение биржи ({formData.exchange})</h2>
           
           {errorMsg && (
             <div className="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-4 rounded shadow-sm flex items-start">
@@ -92,6 +115,18 @@ const ApiKeys = () => {
             </div>
           )}
 
+          <div>
+            <label className="block font-bold mb-2">Биржа</label>
+            <select
+              value={formData.exchange}
+              onChange={e => setFormData({ ...formData, exchange: e.target.value })}
+              className="w-full border-2 border-black p-3 rounded bg-white"
+            >
+              {EXCHANGES.map(ex => (
+                <option key={ex} value={ex}>{ex}</option>
+              ))}
+            </select>
+          </div>
           <div>
             <label className="block font-bold mb-2">API Key</label>
             <input required type="text" value={formData.api_key} onChange={e => setFormData({...formData, api_key: e.target.value})} className="w-full border-2 border-black p-3 rounded" placeholder="Введите API ключ" />
@@ -120,7 +155,7 @@ const ApiKeys = () => {
                   <Key className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-lg">Binance Testnet</h3>
+                  <h3 className="font-bold text-lg">{keys.exchange || 'Binance Testnet'}</h3>
                   <p className="text-gray-600 font-mono text-sm">API Key: {keys.api_key}</p>
                 </div>
               </div>
@@ -129,7 +164,7 @@ const ApiKeys = () => {
               </div>
             </div>
           ) : (
-            <div className="text-center text-gray-500 font-bold p-8">Нет подключенных ключей. Пожалуйста, добавьте ключи Binance.</div>
+            <div className="text-center text-gray-500 font-bold p-8">Нет подключенных ключей. Пожалуйста, добавьте API ключи биржи.</div>
           )}
         </div>
       </div>
