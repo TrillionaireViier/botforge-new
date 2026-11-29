@@ -55,4 +55,36 @@ class BinanceService
 
         return $this->sendSignedRequest('post', '/order', $apiKey, $apiSecret, $params);
     }
+
+    /**
+     * Fetch all orders for a symbol (up to 1000 per request, supports orderId pagination)
+     */
+    public function getAllOrders($apiKey, $apiSecret, $symbol, $limit = 1000, $orderId = null)
+    {
+        $params = [
+            'symbol' => strtoupper($symbol),
+            'limit' => min((int) $limit, 1000),
+        ];
+        if ($orderId !== null) {
+            $params['orderId'] = $orderId;
+        }
+
+        return $this->sendSignedRequest('get', '/allOrders', $apiKey, $apiSecret, $params);
+    }
+
+    /**
+     * Fetch executed trades for a symbol (up to 1000 per request, supports fromId pagination)
+     */
+    public function getMyTrades($apiKey, $apiSecret, $symbol, $limit = 1000, $fromId = null)
+    {
+        $params = [
+            'symbol' => strtoupper($symbol),
+            'limit' => min((int) $limit, 1000),
+        ];
+        if ($fromId !== null) {
+            $params['fromId'] = $fromId;
+        }
+
+        return $this->sendSignedRequest('get', '/myTrades', $apiKey, $apiSecret, $params);
+    }
 }
